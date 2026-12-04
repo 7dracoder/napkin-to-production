@@ -104,6 +104,7 @@ fetch('/api/status').then(r=>r.json()).then(s=>{offline=s.mode!=='aws';const b=$
 function gallery(){fetch('/api/gallery').then(r=>r.json()).then(g=>{if(!g.length)return;
   $('#gal').innerHTML=g.map(x=>`<a href="${x.url}" target="_blank" rel="noopener"><b>${x.mode==='aws'?'AWS':'OFFLINE'}</b>${x.id}</a>`).join('')})}
 gallery();
+if(location.hash==='#autorun')setTimeout(async()=>go(await toPng(await (await fetch('/napkin-sample.svg')).blob())),300);
 const pick=f=>{$('#drop').addEventListener('click',e=>{})};
 $('#cam').onclick=e=>{e.stopPropagation();$('#f1').click()};
 $('#pick').onclick=e=>{e.stopPropagation();$('#f2').click()};
