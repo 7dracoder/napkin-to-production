@@ -89,6 +89,7 @@ def sanitize(html):
 @functools.lru_cache(maxsize=1)
 def aws_ok():
     if os.environ.get("NAPKIN_FORCE_OFFLINE"): return False
+    if os.environ.get("AWS_LAMBDA_FUNCTION_NAME"): return bool(BUCKET)  # role creds are implicit in Lambda
     try:
         import boto3
         boto3.client("sts", region_name=REGION).get_caller_identity()
